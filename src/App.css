@@ -1,0 +1,77 @@
+#drum-machine {
+  position: relative;
+  display: flex;
+  gap: 30px;
+  background-color: #1e1e2f;
+  padding: 50px;
+  border-radius: 10px;
+}
+
+#pads {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.drum-pad {
+  padding: 20px 25px;
+  box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  border-radius: 8px;
+  background-color: #3a3f47;
+  color: #f1f1f1;
+  user-select: none;
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.drum-pad:hover {
+  cursor: pointer;
+  background-color: #4f5661;
+}
+
+.drum-pad:active,
+.active {
+  background-color: #ff6b6b;
+  box-shadow: 0 0 15px #ff6b6b;
+  transform: scale(0.97);
+}
+
+#controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+#display {
+  padding: 5px;
+  text-align: center;
+  color: white;
+  font-weight: bold;
+  height: 20px;
+}
+
+.switch {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 24px;
+  height: 24px;
+  background-color: rgb(185, 4, 4);
+  border-radius: 50%;
+  transition: background-color 0.4s;
+}
+
+.switch input {
+  width: 0;
+  height: 0;
+}
+
+.switch:has(input:checked) {
+  background-color: #4caf50; /* Green when ON */
+}
+
+@media (max-width: 576px) {
+  #drum-machine {
+    flex-direction: column;
+  }
+}
